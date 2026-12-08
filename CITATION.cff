@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Si usás esta herramienta, por favor citala con estos datos."
 title: "Atlas de Transferencia: la investigación en las ciencias agrarias de Uruguay y los problemas sociales y/o productivos a los que puede contribuir"
 version: "1.1"
+doi: "10.5281/zenodo.24987299"
 date-released: 2026-12-08
 type: software
 license: CC-BY-4.0

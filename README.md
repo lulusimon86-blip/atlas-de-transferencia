@@ -13,7 +13,7 @@ Producto de la tesis de maestría *La representación del conocimiento como puen
 - 1.0 (noviembre de 2026): versión inicial.
 
 ## Cómo citar
-Simón Delfino, L. (2026). *Atlas de Transferencia* (versión 1.1) [Software]. Universidad de la República.
+Simón Delfino, L. (2026). *Atlas de Transferencia: la investigación en las ciencias agrarias de Uruguay y los problemas sociales y/o productivos a los que puede contribuir* (versión 1.1) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24987299
 
 ## Licencia
 Creative Commons Atribución 4.0 Internacional (CC BY 4.0).
