@@ -568,7 +568,7 @@ function drawSankey(macroFilter){
   wrap.innerHTML = '';
   const width = Math.max(680, wrap.clientWidth || 900);
   const nProbs = macroFilter ? new Set(rows.filter(r=>r.macro===macroFilter).map(r=>r.problema)).size : 0;
-  const height = macroFilter ? Math.max(520, nProbs*46) : 380;
+  const height = macroFilter ? Math.max(520, nProbs*46) : 460;
 
   let nodesSet = new Map(); // key -> {name, col}
   let links = [];
@@ -652,12 +652,15 @@ function drawSankey(macroFilter){
     .on('mousemove', (ev,d)=> showTip(`<b>${d.name}</b><br>${d.value} vínculo(s)`, ev.clientX, ev.clientY))
     .on('mouseleave', hideTip);
 
+  // in the general view the predicates are the last column: label them on the left of their node
+  const lastCol = macroFilter ? 2 : 1;
   nodeG.append('text')
     .attr('class','node-label')
-    .attr('x', d => d.col===2 ? d.x0-8 : d.x1+8)
+    .attr('x', d => d.col===lastCol ? d.x0-8 : d.x1+8)
     .attr('y', d => (d.y0+d.y1)/2)
-    .attr('text-anchor', d => d.col===2 ? 'end' : 'start')
-    .each(function(d){ setWrappedText(d3.select(this), d.name, 30, 1.1); });
+    .attr('text-anchor', d => d.col===lastCol ? 'end' : 'start')
+    .style('font-weight', d => d.col===1 ? 600 : null)
+    .each(function(d){ setWrappedText(d3.select(this), d.name, macroFilter ? 30 : 60, 1.1); });
 }
 sankeySelect.addEventListener('change', ()=> drawSankey(sankeySelect.value || null));
 drawSankey(sankeySelect.value);
